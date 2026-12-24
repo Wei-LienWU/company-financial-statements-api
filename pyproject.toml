@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pit-fundamentals"
+version = "0.4.0"
+description = "Company financial statements API client: Japan (EDINET), South Korea (DART), Taiwan (MOPS), US SEC filings and the company registers of Belgium, Denmark, Estonia, France, Latvia, Slovakia and Sweden, in one schema, each figure dated by when it was on file. About 4.3 million entities in 14 markets, most of them private companies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "WU Capital Limited", email = "tradingagentapp@gmail.com" }]
+keywords = [
+  "financial-statements", "annual-accounts", "company-financials", "fundamentals", "point-in-time", "filing-date",
+  "edinet", "opendart", "dart", "mops", "twse", "sec-edgar", "10-k",
+  "japan", "korea", "taiwan", "belgium", "denmark", "estonia", "france", "latvia", "slovakia", "sweden", "uzbekistan",
+  "company-register", "private-companies", "kyb", "backtesting",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.urls]
+Homepage = "https://www.tradingagentapp.com/fundamentals"
+Documentation = "https://www.tradingagentapp.com/developers"
+Examples = "https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/examples"
+Source = "https://github.com/Wei-LienWU/company-financial-statements-api"
+"Data licences" = "https://www.tradingagentapp.com/licences"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pit_fundamentals"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pit_fundamentals", "README.md", "LICENSE"]
