@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4.1
+
+- Package page only: a clearer title and description, and a link to 30 figures with their official originals. The code is unchanged.
+
 ## 0.4.0
 
 - `search()` finds a ticker by company name, securities code or registration number, without a key.

@@ -1,6 +1,6 @@
-# Company financial statements API: Python client and examples
+# Trading Agent Data: private company annual accounts and financial statements, 14 markets
 
-Financial statements of about 4.3 million companies and other registered entities in 14 markets, through one API and in one schema. Most are private companies. The figures come from official filings: EDINET in Japan, DART in South Korea, MOPS in Taiwan, SEC 10-K and 10-Q filings in the United States, and the company registers of Belgium, Denmark, Estonia, France, Latvia, Slovakia and Sweden. Every figure carries the date it was on file.
+Company financial statements API: the Python client, with a worked example for each market. Balance sheets, income statements and cash flows of about 4.3 million companies and other registered entities in 14 markets, through one API and in one schema. Most are private companies. The figures come from official filings: EDINET in Japan, DART in South Korea, MOPS in Taiwan, SEC 10-K and 10-Q filings in the United States, and the company registers of Belgium, Denmark, Estonia, France, Latvia, Slovakia and Sweden. Every figure carries the date it was on file.
 
 `pit-fundamentals` is the Python client. It has no dependencies, and the public key built into it runs every Python example here.
 
@@ -24,7 +24,7 @@ E00414.JP              497,877,000,000 JPY  year to 2026-04-30, filed 2026-07-21
 10234957.EE                363,164,000 EUR  year to 2025-12-31, filed 2026-06-30
 ```
 
-These are Apple, ITO EN, Samsung Electronics, Solvay's Belgian parent company and Telia Eesti.
+These are Apple, ITO EN, Samsung Electronics, Solvay's Belgian parent company and Telia Eesti. [Thirty figures with links to their official filings](https://www.tradingagentapp.com/fundamentals/check-our-figures) are there to check.
 
 ## Markets
 

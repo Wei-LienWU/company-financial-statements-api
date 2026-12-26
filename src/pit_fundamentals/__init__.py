@@ -69,7 +69,7 @@ __all__ = [
     "search", "latest", "fundamentals", "to_df", "coverage", "dictionary", "attribution",
     "Rows", "Snapshot", "ApiError", "FreeTierDepthWarning",
 ]
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 BASE_URL = os.environ.get("PIT_FUNDAMENTALS_BASE", "https://www.tradingagentapp.com/api/v1")
 DEMO_KEY = "demo"
