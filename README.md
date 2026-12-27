@@ -1,5 +1,7 @@
 # Trading Agent Data: private company annual accounts and financial statements, 14 markets
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Wei-LienWU/company-financial-statements-api)
+
 Company financial statements API: the Python client, with a worked example for each market. Balance sheets, income statements and cash flows of about 4.3 million companies and other registered entities in 14 markets, through one API and in one schema. Most are private companies. The figures come from official filings: EDINET in Japan, DART in South Korea, MOPS in Taiwan, SEC 10-K and 10-Q filings in the United States, and the company registers of Belgium, Denmark, Estonia, France, Latvia, Slovakia and Sweden. Every figure carries the date it was on file.
 
 `pit-fundamentals` is the Python client. It has no dependencies, and the public key built into it runs every Python example here.
