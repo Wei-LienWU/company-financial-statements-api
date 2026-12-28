@@ -1,0 +1,368 @@
+{
+  "info": {
+    "name": "Trading Agent Data: company accounts API, 14 markets",
+    "description": "Company accounts as filed with official registers and regulators: revenue, profit, assets, equity and more for about 4.3 million companies and other entities in 14 markets, most of them private companies. Every figure carries the date it was on file and its source.\n\nThe requests run as they stand. The collection variable `api_key` is set to `demo`, the public key for the sample companies used here. For any other company, put your own key in that variable: https://www.tradingagentapp.com/account/api-keys\n\nThe ID is the company's registration number with the country's ending, for example `0403091220.BE`. The first request finds it from a name.\n\nGuide: https://www.tradingagentapp.com/developers\nOpenAPI: https://www.tradingagentapp.com/openapi.json\nLicences: https://www.tradingagentapp.com/licences\n\nKeep the source notice in `attribution` beside the figures you show. Factual filing data, not investment advice.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://www.tradingagentapp.com"
+    },
+    {
+      "key": "api_key",
+      "value": "demo"
+    }
+  ],
+  "item": [
+    {
+      "name": "Find a company's ID from its name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "Returns the IDs that the other requests take. No key is needed.",
+        "url": {
+          "raw": "{{base_url}}/api/search?q=solvay&market=BE",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "solvay",
+              "description": "a name, a symbol or a registration number"
+            },
+            {
+              "key": "market",
+              "value": "BE",
+              "description": "optional: keep one market"
+            }
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('answers 200', () => pm.response.to.have.status(200));",
+              "pm.test('has the figures the description names', () => {",
+              "  pm.expect(pm.response.json().results[0].ticker).to.eql('0403091220.BE');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Latest accounts of a private company",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "The latest value of every line that the filing states, each with its year, currency, period end and filing date. The company is Kia Sales Slovakia, from the Slovak Register of Financial Statements.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/fundamentals?ticker=35942894.SK&view=latest",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "fundamentals"
+          ],
+          "query": [
+            {
+              "key": "ticker",
+              "value": "35942894.SK",
+              "description": "the company's ID"
+            },
+            {
+              "key": "view",
+              "value": "latest",
+              "description": "one value for each line of the accounts"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('answers 200', () => pm.response.to.have.status(200));",
+              "pm.test('has the figures the description names', () => {",
+              "  const f = pm.response.json().data;",
+              "  pm.expect(f.revenue.value).to.be.a('number');",
+              "  pm.expect(f.equity.filed).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Several years of revenue, profit and equity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "One row for each figure and year: `m` the line, `v` the value, `u` the unit, `fy` the year, `end` the period end, `filed` the filing date. The company is Telia Eesti, from the Estonian e-Business Register.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/fundamentals?ticker=10234957.EE&view=history&metric=revenue,operating_income,net_income,equity",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "fundamentals"
+          ],
+          "query": [
+            {
+              "key": "ticker",
+              "value": "10234957.EE",
+              "description": "the company's ID"
+            },
+            {
+              "key": "view",
+              "value": "history",
+              "description": "every filed value"
+            },
+            {
+              "key": "metric",
+              "value": "revenue,operating_income,net_income,equity",
+              "description": "the lines to return"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('answers 200', () => pm.response.to.have.status(200));",
+              "pm.test('has the figures the description names', () => {",
+              "  const rows = pm.response.json().data;",
+              "  pm.expect(rows.length).to.be.above(8);",
+              "  pm.expect(rows[0]).to.have.property('filed');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "What was on file on a past day",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "`as_of` leaves out everything filed later, so a backtest or a review of an old decision sees what could be known on that day.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/fundamentals?ticker=AAPL&metric=revenue&as_of=2022-01-01",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "fundamentals"
+          ],
+          "query": [
+            {
+              "key": "ticker",
+              "value": "AAPL",
+              "description": "the company's ID"
+            },
+            {
+              "key": "metric",
+              "value": "revenue",
+              "description": "the lines to return"
+            },
+            {
+              "key": "as_of",
+              "value": "2022-01-01",
+              "description": "only filings dated on or before this day"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('answers 200', () => pm.response.to.have.status(200));",
+              "pm.test('has the figures the description names', () => {",
+              "  pm.response.json().data.forEach(r => pm.expect(r.filed <= '2022-01-01').to.be.true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "The same rows as CSV",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "For a spreadsheet or a loader. Every row carries the source notice. The company is ITO EN, from EDINET in Japan.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/fundamentals?ticker=E00414.JP&metric=revenue,net_income,assets&format=csv",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "fundamentals"
+          ],
+          "query": [
+            {
+              "key": "ticker",
+              "value": "E00414.JP",
+              "description": "the company's ID"
+            },
+            {
+              "key": "metric",
+              "value": "revenue,net_income,assets",
+              "description": "the lines to return"
+            },
+            {
+              "key": "format",
+              "value": "csv",
+              "description": "json or csv"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('answers 200', () => pm.response.to.have.status(200));",
+              "pm.test('has the figures the description names', () => {",
+              "  pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv');",
+              "  pm.expect(pm.response.text().split('\\n')[0]).to.include('source_attribution');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check a list of companies",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "Send up to 1,000 registration numbers or \"name, country\" lines and see which ones are covered. No key is needed.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/fundamentals/coverage",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "fundamentals",
+            "coverage"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lines\": [\n    \"AAPL\",\n    \"0403091220.BE\",\n    \"Telia Eesti, Estonia\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('answers 200', () => pm.response.to.have.status(200));",
+              "pm.test('has the figures the description names', () => {",
+              "  pm.expect(pm.response.json()).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Data dictionary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "What each line means, market by market.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/fundamentals/dictionary",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "fundamentals",
+            "dictionary"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('answers 200', () => pm.response.to.have.status(200));",
+              "pm.test('has the figures the description names', () => {",
+              "  pm.expect(pm.response.text().length).to.be.above(1000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

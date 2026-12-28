@@ -1,0 +1,152 @@
+# Company accounts as an Airbyte source (low-code). In Airbyte: Builder > Import a YAML.
+# Guide: https://www.tradingagentapp.com/developers
+version: 6.48.0
+type: DeclarativeSource
+
+description: >-
+  Company accounts as filed with official registers and regulators: revenue, profit, assets, equity and more,
+  for about 4.3 million companies and other entities in 14 markets, most of them private companies.
+  Every row carries its filing date and its source notice.
+
+check:
+  type: CheckStream
+  stream_names: [accounts]
+
+streams:
+  - type: DeclarativeStream
+    name: accounts
+    primary_key: [ticker, metric, period_end, fp, filed, basis]
+    retriever:
+      type: SimpleRetriever
+      requester:
+        type: HttpRequester
+        url_base: https://www.tradingagentapp.com
+        path: /api/v1/fundamentals
+        http_method: GET
+        authenticator:
+          type: BearerAuthenticator
+          api_token: "{{ config['api_key'] }}"
+        request_parameters:
+          ticker: "{{ stream_partition.company_id }}"
+          format: csv
+          metric: "{{ config.get('lines', '') }}"
+          from: "{{ config.get('period_end_from', '') }}"
+        error_handler:
+          type: DefaultErrorHandler
+          max_retries: 5
+          backoff_strategies:
+            - type: WaitTimeFromHeader
+              header: Retry-After
+      decoder:
+        type: GzipDecoder
+        decoder:
+          type: CsvDecoder
+          encoding: utf-8-sig
+      record_selector:
+        type: RecordSelector
+        extractor:
+          type: DpathExtractor
+          field_path: []
+        schema_normalization: Default
+      partition_router:
+        type: ListPartitionRouter
+        values: "{{ config['company_ids'] }}"
+        cursor_field: company_id
+    schema_loader:
+      type: InlineSchemaLoader
+      schema:
+        $schema: http://json-schema.org/draft-07/schema#
+        type: object
+        additionalProperties: true
+        properties:
+          market: { type: string, description: Country code }
+          ticker: { type: string, description: The company's ID }
+          issuer_id: { type: [string, "null"], description: The number in the register }
+          metric: { type: string, description: "The line, for example revenue" }
+          fy: { type: [integer, "null"], description: Year }
+          fp: { type: [string, "null"], description: FY or a quarter }
+          period_end: { type: string, format: date }
+          filed: { type: [string, "null"], format: date, description: Filing date }
+          form: { type: [string, "null"], description: Kind of filing }
+          basis: { type: [string, "null"], description: "consolidated, solo or reported" }
+          value: { type: [number, "null"] }
+          unit: { type: [string, "null"], description: Currency }
+          source_attribution: { type: string, description: The source notice; keep it with the figures }
+
+  - type: DeclarativeStream
+    name: companies
+    primary_key: [ticker]
+    retriever:
+      type: SimpleRetriever
+      requester:
+        type: HttpRequester
+        url_base: https://www.tradingagentapp.com
+        path: /api/v1/fundamentals
+        http_method: GET
+        authenticator:
+          type: BearerAuthenticator
+          api_token: "{{ config['api_key'] }}"
+        request_parameters:
+          ticker: "{{ stream_partition.company_id }}"
+          view: latest
+          metric: revenue
+      record_selector:
+        type: RecordSelector
+        extractor:
+          type: DpathExtractor
+          field_path: [company]
+      partition_router:
+        type: ListPartitionRouter
+        values: "{{ config['company_ids'] }}"
+        cursor_field: company_id
+    schema_loader:
+      type: InlineSchemaLoader
+      schema:
+        $schema: http://json-schema.org/draft-07/schema#
+        type: object
+        additionalProperties: true
+        properties:
+          ticker: { type: string }
+          market: { type: string }
+          name: { type: [string, "null"] }
+          address: { type: [string, "null"] }
+          activity_code: { type: [string, "null"] }
+          basis: { type: [string, "null"] }
+          source: { type: [object, "null"], additionalProperties: true }
+          industry: { type: [object, "null"], additionalProperties: true }
+
+spec:
+  type: Spec
+  documentation_url: https://www.tradingagentapp.com/developers
+  connection_specification:
+    $schema: http://json-schema.org/draft-07/schema#
+    title: Trading Agent Data
+    type: object
+    required: [api_key, company_ids]
+    additionalProperties: true
+    properties:
+      api_key:
+        type: string
+        title: API key
+        description: Your key from https://www.tradingagentapp.com/account/api-keys. The public key demo reads the sample companies.
+        airbyte_secret: true
+        order: 0
+      company_ids:
+        type: array
+        title: Company IDs
+        description: Registration numbers with the country's ending, for example 0403091220.BE, or US stock symbols.
+        items: { type: string }
+        examples: [["0403091220.BE", "35942894.SK", "10234957.EE"]]
+        order: 1
+      lines:
+        type: string
+        title: Lines
+        description: The lines to load, separated by commas. Leave empty for all of them.
+        examples: ["revenue,operating_income,net_income,assets,equity"]
+        order: 2
+      period_end_from:
+        type: string
+        title: First period end
+        description: Load periods that end on or after this day (YYYY-MM-DD).
+        pattern: ^([0-9]{4}-[0-9]{2}-[0-9]{2})?$
+        order: 3

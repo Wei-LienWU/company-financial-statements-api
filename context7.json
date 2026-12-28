@@ -2,7 +2,7 @@
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Company Financial Statements API (Trading Agent Data)",
   "description": "Python client and REST examples for company financial statements from official filings and company registers in 14 markets, among them Japan (EDINET), South Korea (DART), Taiwan (MOPS), the United States (SEC), Belgium, Denmark, Estonia, France, Latvia, Slovakia and Sweden. Revenue, profit, assets, equity and detailed lines, each figure with the date it was on file.",
-  "excludeFolders": ["tests"],
+  "excludeFolders": ["tests", "integrations/n8n/node"],
   "rules": [
     "Pass as_of=YYYY-MM-DD to get only the figures that were on file on that day.",
     "The public key demo reads about 60 sample companies. Use your own key for any other company.",

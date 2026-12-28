@@ -1,0 +1,10 @@
+{
+  "node": "n8n-nodes-trading-agent-data.tradingAgentData",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Finance & Accounting", "Data & Storage"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://www.tradingagentapp.com/developers" }],
+    "primaryDocumentation": [{ "url": "https://www.tradingagentapp.com/developers" }]
+  }
+}

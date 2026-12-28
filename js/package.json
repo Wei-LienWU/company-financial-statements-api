@@ -1,0 +1,21 @@
+{
+  "name": "trading-agent-data",
+  "version": "0.1.0",
+  "description": "Company accounts from official registers and regulators in 14 markets, private companies included: JavaScript client and AI SDK tools for revenue, profit, equity and assets, each with its filing date.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./ai-sdk": { "types": "./ai-sdk.d.ts", "default": "./ai-sdk.js" }
+  },
+  "files": ["index.js", "index.d.ts", "ai-sdk.js", "ai-sdk.d.ts"],
+  "engines": { "node": ">=18" },
+  "sideEffects": false,
+  "homepage": "https://www.tradingagentapp.com/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/Wei-LienWU/company-financial-statements-api.git", "directory": "js" },
+  "author": "WU Capital Limited <contact@tradingagentapp.com>",
+  "keywords": ["company accounts", "financial statements", "annual accounts", "private companies", "company register", "fundamentals", "ai-sdk", "edinet", "dart", "sec-edgar"],
+  "peerDependencies": { "ai": ">=5", "zod": ">=3.25" },
+  "peerDependenciesMeta": { "ai": { "optional": true }, "zod": { "optional": true } },
+  "scripts": { "test": "node test.mjs" }
+}

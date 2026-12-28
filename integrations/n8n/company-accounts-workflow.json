@@ -1,0 +1,144 @@
+{
+  "id": "tadCompanyAcct01",
+  "name": "Read company accounts from official registers by registration number",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One company per line: registration number and the country's ending, or a US stock symbol.\n// These are sample companies of the key demo. For others, put your own key in the next node.\nreturn ['35942894.SK', '0403091220.BE', '10234957.EE', '29800758.DK', 'E00414.JP', 'AAPL']\n  .map((id) => ({ json: { id } }));"
+      },
+      "id": "a2",
+      "name": "Company numbers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.tradingagentapp.com/api/v1/fundamentals",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ticker",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "view",
+              "value": "latest"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer demo"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 2,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "id": "a3",
+      "name": "Read the filed accounts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One row per company, ready for a sheet or a database.\nconst value = (figures, line) => figures?.[line]?.value ?? null;\nreturn $input.all().map(({ json: r }) => {\n  if (!r.data) return { json: { company: null, note: r.message ?? r.error?.message ?? 'no accounts' } };\n  const f = r.data;\n  const year = f.equity ?? f.assets ?? f.revenue;\n  const equity = value(f, 'equity'), assets = value(f, 'assets');\n  return { json: {\n    id: r.ticker,\n    company: r.company?.name,\n    currency: year?.unit,\n    period_end: year?.end,\n    filed: year?.filed,\n    revenue: value(f, 'revenue'),\n    net_income: value(f, 'net_income'),\n    equity,\n    assets,\n    equity_ratio: equity !== null && assets ? Math.round((equity / assets) * 1000) / 1000 : null,\n    source: Object.values(r.attribution ?? {}).join(' '),\n  } };\n});"
+      },
+      "id": "a4",
+      "name": "One row per company",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Company accounts from official registers\nReads the latest filed accounts of each company in the list: revenue, profit, equity, assets, the period end and the filing date, private companies included.\n\n**Try it:** press *Execute workflow*. The key `demo` works for the companies in the list.\n\n**Your own companies:** put their registration numbers in *Company numbers* and your key in *Read the filed accounts* (https://www.tradingagentapp.com/account/api-keys). Then add a Google Sheets, Postgres or Slack node after the last one.\n\nKeep the source notice beside the figures you show. Filing data, not investment advice.",
+        "height": 320,
+        "width": 520
+      },
+      "id": "a5",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Company numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company numbers": {
+      "main": [
+        [
+          {
+            "node": "Read the filed accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the filed accounts": {
+      "main": [
+        [
+          {
+            "node": "One row per company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

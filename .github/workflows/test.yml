@@ -38,3 +38,17 @@ jobs:
         with:
           python-version: "3.13"
       - run: python tests/check_examples.py
+
+  integrations:
+    needs: client
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python integrations/postman/build.py --run && git diff --exit-code
+      - run: npm install --no-save --ignore-scripts ai@7 zod@4 && node test.mjs
+        working-directory: js
+      - run: pip install "airbyte-cdk==7.53.0" && python integrations/airbyte/check.py
