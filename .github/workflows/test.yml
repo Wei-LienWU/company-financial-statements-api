@@ -52,3 +52,5 @@ jobs:
       - run: npm install --no-save --ignore-scripts ai@7 zod@4 && node test.mjs
         working-directory: js
       - run: pip install "airbyte-cdk==7.53.0" && python integrations/airbyte/check.py
+      - run: npm install --no-audit --no-fund && npm run lint && npm run build
+        working-directory: integrations/n8n/node

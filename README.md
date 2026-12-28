@@ -92,7 +92,7 @@ An MCP server at `https://www.tradingagentapp.com/api/mcp` gives AI assistants t
 
 ## In other tools
 
-Each runs as it stands with the key `demo`: [n8n](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/n8n), [Airbyte](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/airbyte), [Postman](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/postman), [JavaScript and the Vercel AI SDK](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/js), [LangChain](https://github.com/Wei-LienWU/langchain-company-financials) and [OpenBB](https://pypi.org/project/openbb-tradingagent/). A [notebook](https://github.com/Wei-LienWU/company-financial-statements-api/blob/main/notebooks/belgium-annual-accounts.ipynb) reads Belgian company accounts step by step.
+Each runs as it stands with the key `demo`: [n8n](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/n8n), [Airbyte](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/airbyte), [Postman](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/postman), [JavaScript and the Vercel AI SDK](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/js), [LangChain](https://github.com/Wei-LienWU/langchain-company-financials) and [OpenBB](https://pypi.org/project/openbb-tradingagent/). A [notebook](https://github.com/Wei-LienWU/company-financial-statements-api/blob/main/notebooks/belgium-annual-accounts.ipynb) reads Belgian company accounts step by step. All of them on one page: [integrations](https://www.tradingagentapp.com/developers/integrations).
 
 ## Questions
 

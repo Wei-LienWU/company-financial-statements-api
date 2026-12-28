@@ -11,7 +11,7 @@
   "files": ["index.js", "index.d.ts", "ai-sdk.js", "ai-sdk.d.ts"],
   "engines": { "node": ">=18" },
   "sideEffects": false,
-  "homepage": "https://www.tradingagentapp.com/developers",
+  "homepage": "https://www.tradingagentapp.com/developers/integrations",
   "repository": { "type": "git", "url": "git+https://github.com/Wei-LienWU/company-financial-statements-api.git", "directory": "js" },
   "author": "WU Capital Limited <contact@tradingagentapp.com>",
   "keywords": ["company accounts", "financial statements", "annual accounts", "private companies", "company register", "fundamentals", "ai-sdk", "edinet", "dart", "sec-edgar"],
