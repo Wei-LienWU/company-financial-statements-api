@@ -1,9 +1,13 @@
-# Company accounts from JavaScript
+# trading-agent-data
 
-Company accounts from official registers and regulators in 14 markets, private companies included, from JavaScript: revenue, profit, equity, assets and more, each figure with its period end, filing date and source. No dependencies: copy [`index.js`](index.js) into your project, and [`ai-sdk.js`](ai-sdk.js) for the AI SDK.
+Company accounts from official registers and regulators in 14 markets, private companies included, from JavaScript: revenue, profit, equity, assets and more, each figure with its period end, date and source. No dependencies.
+
+```
+npm install trading-agent-data
+```
 
 ```js
-import { client } from "./index.js";
+import { client } from "trading-agent-data";
 
 const api = client();                                   // the key demo: sample companies
 const [company] = await api.find("solvay", { market: "BE" });
@@ -24,7 +28,7 @@ console.log(company.name, data.equity.value, data.equity.unit, data.equity.end, 
 
 ```js
 import { generateText, isStepCount } from "ai";
-import { companyAccounts } from "./ai-sdk.js";
+import { companyAccounts } from "trading-agent-data/ai-sdk";
 
 const { text } = await generateText({
   model: "anthropic/claude-sonnet-5.6",
@@ -34,7 +38,7 @@ const { text } = await generateText({
 });
 ```
 
-`companyAccounts()` gives the model three tools: `findCompany`, `latestAccounts` and `accountsHistory`. They need `ai` and `zod`.
+`companyAccounts()` gives the model three tools: `findCompany`, `latestAccounts` and `accountsHistory`. They need `ai` and `zod`: `npm install ai zod`.
 
 ## Key
 

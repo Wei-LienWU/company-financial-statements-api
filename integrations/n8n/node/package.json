@@ -1,14 +1,14 @@
 {
   "name": "n8n-nodes-trading-agent-data",
   "version": "0.1.0",
-  "description": "n8n node for company accounts from official registers: revenue, profit, equity and assets of private and listed companies in 14 markets, each figure with its filing date.",
+  "description": "n8n node for company accounts from official registers: revenue, profit, equity and assets of private and listed companies in 14 markets, each figure with its date.",
   "license": "MIT",
   "homepage": "https://www.tradingagentapp.com/developers/integrations",
   "keywords": ["n8n-community-node-package", "company accounts", "financial statements", "private companies", "company register", "annual accounts"],
   "author": { "name": "WU Capital Limited", "email": "contact@tradingagentapp.com" },
   "repository": { "type": "git", "url": "git+https://github.com/Wei-LienWU/company-financial-statements-api.git", "directory": "integrations/n8n/node" },
   "scripts": { "build": "n8n-node build", "dev": "n8n-node dev", "lint": "n8n-node lint" },
-  "files": ["dist"],
+  "files": ["dist", "!dist/tsconfig.tsbuildinfo"],
   "n8n": {
     "n8nNodesApiVersion": 1,
     "strict": true,

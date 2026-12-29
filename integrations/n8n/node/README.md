@@ -1,6 +1,6 @@
 # n8n-nodes-trading-agent-data
 
-An n8n node for company accounts from official registers and regulators in 14 markets, private companies included: revenue, profit, equity, assets and more, each figure with its period end, filing date and source.
+An n8n node for company accounts from official registers and regulators in 14 markets, private companies included: revenue, profit, equity, assets and more, each figure with its period end, date and source.
 
 | Operation | What it returns |
 |---|---|

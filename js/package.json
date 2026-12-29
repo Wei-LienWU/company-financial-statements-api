@@ -1,7 +1,7 @@
 {
   "name": "trading-agent-data",
   "version": "0.1.0",
-  "description": "Company accounts from official registers and regulators in 14 markets, private companies included: JavaScript client and AI SDK tools for revenue, profit, equity and assets, each with its filing date.",
+  "description": "Company accounts from official registers and regulators in 14 markets, private companies included: JavaScript client and AI SDK tools for revenue, profit, equity and assets, each with its date and source.",
   "license": "MIT",
   "type": "module",
   "exports": {

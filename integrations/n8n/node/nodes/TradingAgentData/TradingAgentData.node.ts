@@ -93,7 +93,7 @@ export class TradingAgentData implements INodeType {
 						name: 'Get Latest Accounts',
 						value: 'getLatest',
 						action: 'Get the latest accounts of a company',
-						description: 'The latest filed value of every line, with period end and filing date',
+						description: 'The latest filed value of every line, with period end and date',
 						routing: {
 							request: { method: 'GET', url: '/api/v1/fundamentals', qs: { view: 'latest' } },
 						},

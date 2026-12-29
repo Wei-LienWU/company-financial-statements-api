@@ -28,7 +28,7 @@ export function companyAccounts(options = {}) {
     }),
     latestAccounts: tool({
       description:
-        "Latest filed accounts of one company, private companies included: revenue, profit, assets, equity and more, each with currency, period end and filing date. State the period and the source with every figure.",
+        "Latest filed accounts of one company, private companies included: revenue, profit, assets, equity and more, each with currency, period end and date. State the period and the source with every figure.",
       inputSchema: z.object({ id: z.string().describe("the ID from findCompany, for example 0403091220.BE") }),
       execute: ({ id }) =>
         answer(async () => {
@@ -38,7 +38,7 @@ export function companyAccounts(options = {}) {
     }),
     accountsHistory: tool({
       description:
-        "Several years of chosen lines from a company's filed accounts. With asOf, only what had been filed by that day. In each row m is the line, v the value, u the unit, fy the year, end the period end, filed the filing date.",
+        "Several years of chosen lines from a company's filed accounts. With asOf, only what had been filed by that day. In each row m is the line, v the value, u the unit, fy the year, end the period end, filed the date it counts as on file.",
       inputSchema: z.object({
         id: z.string().describe("the ID from findCompany"),
         lines: z.array(z.string()).describe("for example revenue, operating_income, net_income, assets, equity"),
