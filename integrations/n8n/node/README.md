@@ -14,6 +14,8 @@ The node also works as a tool for the AI Agent node.
 
 On a self-hosted n8n: **Settings → Community nodes → Install**, enter `n8n-nodes-trading-agent-data` and confirm. n8n's own guide: [install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
 
+On n8n 3, first set the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on the server. n8n 3 needs it for packages installed from npm.
+
 ## Credentials
 
 1. In n8n, create a credential of the type **Trading Agent Data API**.

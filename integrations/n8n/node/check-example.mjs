@@ -9,7 +9,13 @@ import assert from "node:assert/strict";
 
 const n8n = process.argv[2] ?? "n8n";
 const dir = mkdtempSync(join(tmpdir(), "n8n-"));
-const run = (...args) => execFileSync(n8n, args, { encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "inherit"] });
+const run = (...args) => {
+  try {
+    return execFileSync(n8n, args, { encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "inherit"] });
+  } catch (error) {
+    throw new Error(`n8n ${args[0]} failed:\n${String(error.stdout).slice(-1500)}`);
+  }
+};
 
 const workflow = JSON.parse(readFileSync(new URL("example-workflow.json", import.meta.url), "utf8"));
 writeFileSync(join(dir, "w.json"), JSON.stringify([{ ...workflow, id: "tradingAgentExample", active: false }]));

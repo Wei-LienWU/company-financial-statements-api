@@ -1,4 +1,7 @@
-# Installs the packed n8n node in a real n8n and runs its example workflow.
+# Installs the n8n node in a real n8n and uses it.
+# - n8n 2 (npm) and n8n 3 (Docker, the current stable image): the packed node runs its example workflow.
+# - n8n 3 also: the AI Agent uses the packed node as its tool, and the published package is installed
+#   from npm through n8n itself, passes the credential test and runs the example workflow.
 name: n8n-node
 
 on:
@@ -29,3 +32,34 @@ jobs:
           npm install --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP"/n8n-nodes-trading-agent-data-*.tgz
       - run: node check-example.mjs "$RUNNER_TEMP/n8n/node_modules/.bin/n8n"
         working-directory: integrations/n8n/node
+
+  n8n-3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      N8N: ./n8n-docker.sh
+    defaults:
+      run:
+        working-directory: integrations/n8n/node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund && npm run build && npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Version of n8n
+        run: chmod +x "$N8N" && N8N_HOME_DIR="$(mktemp -d)" "$N8N" --version
+      - name: The published package installs from npm and runs the example workflow
+        timeout-minutes: 6
+        run: |
+          echo "N8N_HOME_DIR=$RUNNER_TEMP/home" >> "$GITHUB_ENV"
+          export N8N_HOME_DIR="$RUNNER_TEMP/home"
+          mkdir -p "$N8N_HOME_DIR"
+          node check-install.mjs "$N8N"
+          node check-example.mjs "$N8N"
+      - name: The packed node runs the example workflow and works as an agent's tool
+        timeout-minutes: 6
+        run: |
+          tar -xzf "$RUNNER_TEMP"/n8n-nodes-trading-agent-data-*.tgz --strip-components=1 -C "$N8N_HOME_DIR/.n8n/nodes/node_modules/n8n-nodes-trading-agent-data"
+          node check-example.mjs "$N8N"
+          node check-agent.mjs "$N8N"
