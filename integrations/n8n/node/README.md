@@ -10,9 +10,23 @@ An n8n node for company accounts from official registers and regulators in 14 ma
 
 The node also works as a tool for the AI Agent node.
 
+## Installation
+
+On a self-hosted n8n: **Settings → Community nodes → Install**, enter `n8n-nodes-trading-agent-data` and confirm. n8n's own guide: [install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+
 ## Credentials
 
-The API key `demo` reads the sample companies, such as `0403091220.BE` (Solvay), `35942894.SK` (Kia Sales Slovakia) and `AAPL`. Your own key reads every company: https://www.tradingagentapp.com/account/api-keys
+1. In n8n, create a credential of the type **Trading Agent Data API**.
+2. Enter an API key. The key `demo` reads the sample companies, such as `0403091220.BE` (Solvay), `35942894.SK` (Kia Sales Slovakia) and `AAPL`.
+3. Your own key reads every company: https://www.tradingagentapp.com/account/api-keys
+
+## Use
+
+1. Add the **Trading Agent Data** node and choose the credential.
+2. **Find** a company by name, stock symbol or registration number. It returns the company ID.
+3. Pass the ID to **Get Latest Accounts** or **Get History**. Under *Additional Fields*, *Lines* keeps the lines you name, such as `revenue,net_income,total_equity`.
+
+[example-workflow.json](https://github.com/Wei-LienWU/company-financial-statements-api/blob/main/integrations/n8n/node/example-workflow.json) does these steps for a Belgian company: find it, read the latest accounts, read several years, and read what was on file at the end of 2022. Copy the file, paste it on the n8n canvas and choose your credential.
 
 ## IDs
 
