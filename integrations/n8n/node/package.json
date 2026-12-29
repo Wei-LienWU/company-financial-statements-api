@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-trading-agent-data",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n node for company accounts from official registers: revenue, profit, equity and assets of private and listed companies in 14 markets, each figure with its date.",
   "license": "MIT",
   "homepage": "https://www.tradingagentapp.com/developers/integrations",
