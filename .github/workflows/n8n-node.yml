@@ -1,0 +1,31 @@
+# Installs the packed n8n node in a real n8n and runs its example workflow.
+name: n8n-node
+
+on:
+  push:
+    paths: ["integrations/n8n/node/**", ".github/workflows/n8n-node.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund && npm run lint && npm run build && npm pack --pack-destination "$RUNNER_TEMP"
+        working-directory: integrations/n8n/node
+      - run: npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/n8n" n8n@2
+      - run: |
+          mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm init -y > /dev/null
+          npm install --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP"/n8n-nodes-trading-agent-data-*.tgz
+      - run: node check-example.mjs "$RUNNER_TEMP/n8n/node_modules/.bin/n8n"
+        working-directory: integrations/n8n/node

@@ -1,0 +1,149 @@
+{
+  "name": "Company accounts with the Trading Agent Data node",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "company",
+        "operation": "find",
+        "query": "0403091220",
+        "additionalFields": {
+          "market": "BE"
+        }
+      },
+      "id": "a2",
+      "name": "Find the company",
+      "type": "n8n-nodes-trading-agent-data.tradingAgentData",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "credentials": {
+        "tradingAgentDataApi": {
+          "id": "tradingAgentDemo",
+          "name": "Trading Agent Data API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "company",
+        "operation": "getLatest",
+        "companyId": "={{ $json.ticker }}",
+        "additionalFields": {}
+      },
+      "id": "a3",
+      "name": "Latest accounts",
+      "type": "n8n-nodes-trading-agent-data.tradingAgentData",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -100
+      ],
+      "credentials": {
+        "tradingAgentDataApi": {
+          "id": "tradingAgentDemo",
+          "name": "Trading Agent Data API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "company",
+        "operation": "getHistory",
+        "companyId": "={{ $json.ticker }}",
+        "additionalFields": {
+          "lines": "revenue,net_income,equity"
+        }
+      },
+      "id": "a4",
+      "name": "Several years",
+      "type": "n8n-nodes-trading-agent-data.tradingAgentData",
+      "typeVersion": 1,
+      "position": [
+        460,
+        100
+      ],
+      "credentials": {
+        "tradingAgentDataApi": {
+          "id": "tradingAgentDemo",
+          "name": "Trading Agent Data API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "company",
+        "operation": "getHistory",
+        "companyId": "={{ $json.ticker }}",
+        "additionalFields": {
+          "lines": "equity",
+          "asOf": "2022-12-31"
+        }
+      },
+      "id": "a5",
+      "name": "On file at the end of 2022",
+      "type": "n8n-nodes-trading-agent-data.tradingAgentData",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ],
+      "credentials": {
+        "tradingAgentDataApi": {
+          "id": "tradingAgentDemo",
+          "name": "Trading Agent Data API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Find the company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find the company": {
+      "main": [
+        [
+          {
+            "node": "Latest accounts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Several years",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "On file at the end of 2022",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
