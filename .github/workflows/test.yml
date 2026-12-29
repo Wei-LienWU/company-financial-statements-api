@@ -51,6 +51,7 @@ jobs:
       - run: python integrations/postman/build.py --run && git diff --exit-code
       - run: npm install --no-save --ignore-scripts ai@7 zod@4 && node test.mjs
         working-directory: js
+      - run: python integrations/mcp-python/check.py && pipx run build --outdir /tmp/mcp-python integrations/mcp-python && pip install /tmp/mcp-python/*.whl && company-accounts-mcp --version
       - run: pip install "airbyte-cdk==7.53.0" && python integrations/airbyte/check.py
       - run: npm install --no-audit --no-fund && npm run lint && npm run build
         working-directory: integrations/n8n/node
