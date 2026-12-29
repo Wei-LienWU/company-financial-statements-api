@@ -90,6 +90,8 @@ The code stays the same with any key.
 
 An MCP server at `https://www.tradingagentapp.com/api/mcp` gives AI assistants the same data through eight read-only tools. Each company's most recent year needs no key. Set-up for Claude, ChatGPT, Cursor, VS Code and others: [pit-fundamentals-mcp](https://github.com/Wei-LienWU/pit-fundamentals-mcp). [`examples/mcp_request.py`](https://github.com/Wei-LienWU/company-financial-statements-api/blob/main/examples/mcp_request.py) calls it from a script.
 
+For a client that starts local programs instead of connecting to an address: `uvx company-accounts-mcp` ([PyPI](https://pypi.org/project/company-accounts-mcp/), [source](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/mcp-python)). Same tools, Python standard library only.
+
 ## In other tools
 
 Each runs as it stands with the key `demo`: [n8n](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/n8n), [Airbyte](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/airbyte), [Postman](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/integrations/postman), [JavaScript and the Vercel AI SDK](https://github.com/Wei-LienWU/company-financial-statements-api/tree/main/js) (`npm install trading-agent-data`), [LangChain](https://github.com/Wei-LienWU/langchain-company-financials) and [OpenBB](https://pypi.org/project/openbb-tradingagent/). A [notebook](https://github.com/Wei-LienWU/company-financial-statements-api/blob/main/notebooks/belgium-annual-accounts.ipynb) reads Belgian company accounts step by step. All of them on one page: [integrations](https://www.tradingagentapp.com/developers/integrations).
