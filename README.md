@@ -51,6 +51,8 @@ Each page has a request you can run, the reply it gets, and a table that matches
 
 Counts are rounded down, as of December 2026. `pf.coverage()` returns the current ones.
 
+Two markets have a repository of their own, with a command-line lookup by company number or name: [Danish annual reports](https://github.com/Wei-LienWU/danish-annual-reports-api) and [Slovak financial statements](https://github.com/Wei-LienWU/slovak-financial-statements-api).
+
 ## The date on every figure
 
 `filed` is the day a figure was on file, as its market records it: the filing, deposit or publication date where the register gives one, the statutory deadline in Taiwan, and a register's own record date in a few others. The [methodology](https://www.tradingagentapp.com/fundamentals/methodology) has the definition for each market.
